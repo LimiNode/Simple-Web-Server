@@ -177,6 +177,12 @@ int main() {
   ASSERT(extended.bodies == std::vector<std::string>{"x"});
   ASSERT(extended.errors.empty());
 
+  std::cout << "mixed-case transfer coding through HTTP entry point" << std::endl;
+  const auto mixed_case = decode("", {"POST /chunked HTTP/1.1\r\nTransfer-Encoding: ChUnKeD\r\nConnection: close\r\n\r\n",
+                                      "1\r\nx\r\n0\r\n\r\n"}, 128, false, true);
+  ASSERT(mixed_case.bodies == std::vector<std::string>{"x"});
+  ASSERT(mixed_case.errors.empty());
+
   std::cout << "extension line constrained by request limit" << std::endl;
   const auto excessive = decode("", {"POST /chunked HTTP/1.1\r\nTransfer-Encoding: chunked\r\nConnection: close\r\n\r\n",
                                      "1;name=", std::string(128, 'x'), "\r\nx\r\n0\r\n\r\n"}, 128, false, true);

@@ -632,7 +632,7 @@ namespace SimpleWeb {
               this->find_resource(session);
             }
           }
-          else if((header_it = session->request->header.find("Transfer-Encoding")) != session->request->header.end() && header_it->second == "chunked") {
+          else if((header_it = session->request->header.find("Transfer-Encoding")) != session->request->header.end() && case_insensitive_equal(header_it->second, "chunked")) {
             // Chunk extensions share the configured request-buffer bound.
             auto chunk_size_streambuf = std::make_shared<asio::streambuf>(session->request->streambuf->max_size());
 
